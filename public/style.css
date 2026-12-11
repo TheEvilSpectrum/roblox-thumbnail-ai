@@ -7,3 +7,5 @@ body{height:100dvh;min-height:0;overflow:hidden}aside{flex-shrink:0;width:220px;
 #config #provider,#config #model{border:1px solid #414141!important;border-radius:10px;background-color:#202020!important;min-height:44px}#config #provider:hover,#config #model:hover{border-color:#666!important}#config #provider:focus-visible,#config #model:focus-visible{background-color:#303030!important}#key{border:0!important;outline:none!important}#styles .sample-caption{display:none!important}
 /* Center icon within its circular hit target */
 .dialog-head .plain-icon,#closeSettings{display:grid;place-items:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;line-height:1;border-radius:50%;flex:none}.plain-icon svg,.send-icon svg{display:block;width:24px;height:24px;margin:0;flex:none}.style[aria-pressed=true] .sample:after{line-height:1;padding:0;text-align:center;box-sizing:border-box}
+
+#providerLabel[data-state=idle]{color:#aaa}
