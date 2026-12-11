@@ -15,3 +15,6 @@ In Cloudflare Dashboard > Workers & Pages > roblox-thumbnail-ai > Settings > Bin
 
 ## Free mode setup (Pages)
 Create D1 database thumbnail-quota, execute quota-schema.sql, bind as DB, add Workers AI binding AI and a random secret QUOTA_SECRET. Free generation fails closed without all three. Keep Workers Free plan. Daily UTC attempt caps: 3 per network IP, 50 global, reduced to 1 per IP at 40 global attempts. IPs are HMAC hashed per day; shared networks share a quota. Failed reservations count to bound upstream spending. These are conservative attempt caps, not an exact neuron meter. Mistral uses a personal key and image-generation conversations, not the free quota.
+
+## Temporary unlimited test mode
+`UNLIMITED_TEST_MODE` in `functions/api/quota.js` disables the application daily caps and skips D1 reservations. Workers AI binding `AI` is still required. Cloudflare account quotas and billing still apply. Keep the account on the free plan, and restore the flag to false before opening the site to public traffic. No usage reservations are recorded during test mode.
