@@ -1,0 +1,1 @@
+import library from '../../references.json';import {selectReferences} from '../../engine.mjs';export function onRequestGet(){return Response.json(selectReferences(library,null),{headers:{'Cache-Control':'public, max-age=300'}})}

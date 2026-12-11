@@ -1,2 +1,11 @@
-# roblox-thumbnail-ai
-Open source AI-powered Roblox thumbnail and icon generator
+# Roblox thumbnail AI
+Prototype BYOK, sans nom commercial. Interface statique et Cloudflare Pages Functions. Aucun serveur Node permanent requis.
+
+## Déploiement gratuit
+Cloudflare dashboard > Workers & Pages > Create application > Pages > Connect to Git. Choisir ce dépôt et main. Framework None, commande de build vide (ou exit 0), dossier de sortie public, racine du dépôt. Déployer sur le forfait gratuit. Aucun secret serveur requis pour cette V0.1. Les utilisateurs fournissent leur propre clé en session; les API peuvent facturer. Ne jamais committer de clé. Respecter les conditions d'âge des fournisseurs.
+
+## Tests
+Node 20+ : npm test. Les appels réels des fournisseurs et le déploiement doivent être testés avant ouverture publique. Le serveur ne journalise pas volontairement les clés, mais les transmet au fournisseur; les administrateurs du déploiement restent une partie de confiance. Ajouter des limites de requêtes et protections anti-abus avant lancement public.
+
+## Bibliothèque
+references.json est initialement vide. Entrées: style, firstSeen (date de première observation, pas date de création), quality (0-1), performance (0-1), approved, usageAllowed, notes, imageUrl (optionnel, CDN Roblox autorisé). Seules les références approuvées et autorisées de moins de 90 jours sont utilisées. Pour l'instant seuls les descripteurs textuels sont transmis à l'IA. Les images du jeu utilisateur sont envoyées aux fournisseurs. La collecte automatique, la classification, l'historique persistant, les statistiques longitudinales et l'envoi d'images de style restent à développer. Aucun chiffre inventé. Les sorties OpenAI paysage sont recadrées en 16:9; export 1920x1080 ou 512x512 par canvas, non résolution native garantie.
