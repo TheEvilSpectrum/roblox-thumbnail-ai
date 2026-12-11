@@ -12,3 +12,6 @@ references.json est initialement vide. Entrées: style, firstSeen (date de premi
 
 ## Free online generation (Cloudflare Pages)
 In Cloudflare Dashboard > Workers & Pages > roblox-thumbnail-ai > Settings > Bindings, add a Workers AI binding named `AI`, then redeploy. Keep the Workers Free plan to enforce Cloudflare's shared daily free allocation; paid plans may charge for excess usage. FLUX Schnell is text-to-image only. The site does not yet enforce a separate per-user or per-site daily cap. Do not enable public paid usage without a server-side abuse control and budget. The separate Worker config also includes the AI binding.
+
+## Free mode setup (Pages)
+Create D1 database thumbnail-quota, execute quota-schema.sql, bind as DB, add Workers AI binding AI and a random secret QUOTA_SECRET. Free generation fails closed without all three. Keep Workers Free plan. Daily UTC attempt caps: 3 per network IP, 50 global, reduced to 1 per IP at 40 global attempts. IPs are HMAC hashed per day; shared networks share a quota. Failed reservations count to bound upstream spending. These are conservative attempt caps, not an exact neuron meter. Mistral uses a personal key and image-generation conversations, not the free quota.
